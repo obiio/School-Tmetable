@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — School TimeTable</title>
+  <link rel="icon" href="https://www.google.com/s2/favicons?domain=school.example" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+
+  <!-- Firebase compat SDKs (must load before firebase-config.js) -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+  <!-- init + app logic -->
+  <script src="firebase-config.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="logo" width="36" height="36" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="#0f1724"/></svg>
+        <div class="brand-text"><span class="title">School TimeTable</span></div>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><button id="signOut" class="btn btn-ghost">Logout</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- IMPORTANT: data-page="dashboard" must exist so main.js runs dashboard logic -->
+  <main id="main" class="dashboard container" data-page="dashboard">
+    <section class="dashboard-grid reveal">
+      <aside class="sidebar card">
+        <h4 id="userRole">Loading...</h4>
+        <div id="userInfo" class="muted">—</div>
+        <hr style="margin:12px 0">
+        <div>
+          <label for="classFilter" class="muted">Filter by class</label>
+          <select id="classFilter" style="width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid rgba(15,23,36,0.06)"></select>
+        </div>
+      </aside>
+
+      <section class="dashboard-main card" id="dashboardMain">
+        <div id="teacherView" style="display:none;">
+          <div class="dash-header"><h2>Your timetable (Teacher)</h2></div>
+          <form id="teacherForm" class="form" style="margin-bottom:12px;grid-template-columns:repeat(4,1fr);display:grid;gap:10px">
+            <input name="title" placeholder="Session title (e.g. Mathematics)" required />
+            <select name="class" required>
+              <option value="">Select class</option>
+              <option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SS1</option><option>SS2</option><option>SS3</option>
+            </select>
+            <select name="day" required>
+              <option value="">Day</option>
+              <option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option>
+              <option value="4">Thu</option><option value="5">Fri</option>
+            </select>
+            <input type="time" name="time" required />
+            <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn btn-primary" type="submit">Save session</button>
+              <button id="clearTeacher" class="btn btn-ghost" type="button">Clear</button>
+            </div>
+          </form>
+
+          <h3 style="margin-top:6px;margin-bottom:10px">Your created sessions</h3>
+          <ul id="teacherSessionList" class="tt-list"></ul>
+        </div>
+
+        <div id="studentView" style="display:none;">
+          <div class="dash-header"><h2>Class timetable (Student)</h2></div>
+
+          <div style="margin-bottom:12px;display:flex;gap:10px;align-items:center">
+            <label class="muted">Choose class:</label>
+            <select id="studentClassSelect" style="padding:8px;border-radius:6px;border:1px solid rgba(15,23,36,0.06)"></select>
+            <div id="studentClassInfo" class="muted" style="margin-left:auto"></div>
+          </div>
+
+          <div id="studentTableWrap" style="overflow-x:auto">
+            <table id="studentTable" style="width:100%;border-collapse:collapse">
+              <thead>
+                <tr style="text-align:left;border-bottom:1px solid rgba(15,23,36,0.06)">
+                  <th style="padding:10px">Day</th>
+                  <th style="padding:10px">Time</th>
+                  <th style="padding:10px">Title</th>
+                  <th style="padding:10px">Teacher</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="dashboardMsg" class="muted" style="margin-top:18px"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2025</span> School TimeTable</p>
+    </div>
+  </footer>
+</body>
+</html>

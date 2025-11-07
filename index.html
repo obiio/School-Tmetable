@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Time Table — School Portal</title>
+  <link rel="icon" href="https://www.google.com/s2/favicons?domain=school.example" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/main.css">
+
+  <!-- Firebase compat SDKs (must use compat for current firebase-config.js) -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+  <!-- initialize firebase and then app logic -->
+  <script src="../js/firebase-config.js" defer></script>
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="logo" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3" fill="#0f1724"/>
+          <path d="M6 8h12" stroke="#00b4a2" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="title">School TimeTable</span>
+          <small class="tagline">Organise. Prioritise. Succeed.</small>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html" class="btn-outline">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <h1>Smart timetable management for students and staff</h1>
+          <p>Create, share and stay on top of every lecture, exam and event. Fast, secure and built for schools.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary pulse" href="register.html">Get Started — Free</a>
+            <!-- demo CTA removed as requested -->
+            <!-- <a class="btn btn-ghost" href="dashboard.html">View Demo</a> -->
+          </div>
+
+          <ul class="features-inline" aria-hidden="true">
+            <li>Sync with classes</li>
+            <li>Real-time updates</li>
+            <li>Secure Firebase backend</li>
+          </ul>
+        </div>
+
+        <div class="hero-card reveal-right" aria-hidden="true">
+          <img class="hero-illustration" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f7b2b6d2f11e0f1a7d0b1a2b3e4f6a7" alt="Illustration of students collaborating on timetable" />
+          <div class="timetable-preview">
+            <header class="tt-header">
+              <div>
+                <span class="day">Mon</span>
+                <span class="date">Oct 6</span>
+              </div>
+              <div class="tt-meta">Grade 10 · Room 204</div>
+            </header>
+            <ul class="tt-list">
+              <li><div><strong>08:00</strong> — Mathematics</div><span class="badge">Class</span></li>
+              <li><div><strong>09:30</strong> — Physics</div><span class="badge">Lab</span></li>
+              <li><div><strong>11:00</strong> — Literature</div><span class="badge exam">Exam</span></li>
+            </ul>
+            <div class="tt-footer">Auto-synced — <small>Live</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container features" aria-label="Features">
+      <h2 class="section-title reveal">Why schools choose us</h2>
+      <div class="grid cols-3">
+        <article class="card reveal-card">
+          <h3>Centralised Timetables</h3>
+          <p>One place to create and publish timetables for classes, teachers and exam schedules.</p>
+        </article>
+        <article class="card reveal-card">
+          <h3>Real-time Collaboration</h3>
+          <p>Changes are synced instantly to students and staff through Firebase.</p>
+        </article>
+        <article class="card reveal-card">
+          <h3>Secure & Compliant</h3>
+          <p>Built with modern security practices and role-based access controls.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2025</span> School TimeTable — All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // small inline safety: year if JS loads before main.js
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

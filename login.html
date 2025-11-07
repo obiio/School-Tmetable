@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — School TimeTable</title>
+  <link rel="icon" href="https://www.google.com/s2/favicons?domain=school.example" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- local stylesheet (relative path) -->
+  <link rel="stylesheet" href="main.css">
+
+  <!-- Firebase compat SDKs (must load before firebase-config.js) -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+  <!-- adjust these paths to where your files actually are -->
+  <script src="firebase-config.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="logo" width="36" height="36" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="#0f1724"/></svg>
+        <div class="brand-text"><span class="title">School TimeTable</span></div>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-page">
+    <section class="container auth-grid reveal">
+      <div class="auth-side">
+        <h3>Welcome back</h3>
+        <p class="muted">Sign in to view or manage the timetable.</p>
+      </div>
+
+      <div class="auth-card">
+        <h2>Sign in</h2>
+        <div id="authMsg" class="helper muted" aria-live="polite" style="opacity:0;transition:opacity .3s"></div>
+
+        <form id="loginForm" class="form">
+          <label>School email <input type="email" name="email" required></label>
+          <label>Password <input type="password" name="password" required minlength="6"></label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Sign in</button>
+            <a href="register.html" class="btn btn-ghost">Create account</a>
+          </div>
+        </form>
+
+        <div class="helper muted">If you can't sign in, check Firebase console: Email/Password provider and Authorized domains.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2025</span> School TimeTable</p>
+    </div>
+  </footer>
+</body>
+</html>
